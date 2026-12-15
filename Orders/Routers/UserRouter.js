@@ -1,0 +1,10 @@
+const express=require("express");
+const router=express.Router();
+const UserInputValidationMiddleware=require('../Middlewares/UserInputValidationMiddleware');
+const {getUsers,getUserById,addUser,updateUserById,deleteById}=require('../Controllers/UserController');
+router.get("/",getUsers);
+router.get("/:id",getUserById);
+router.post("/",UserInputValidationMiddleware,addUser);
+router.put("/:id",UserInputValidationMiddleware,updateUserById);
+router.delete("/:id",deleteById);
+module.exports=router;
